@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: detective-birthday
+    runtime: static
+    buildCommand: yarn install --frozen-lockfile && yarn build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
